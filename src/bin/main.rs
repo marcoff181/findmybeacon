@@ -7,11 +7,21 @@
 )]
 #![deny(clippy::large_stack_frames)]
 
-use esp_backtrace as _;
+#[cfg(all(feature = "espflash", feature = "probe-rs"))]
+compile_error!("enable only one of `espflash` or `probe-rs`");
+#[cfg(not(any(feature = "espflash", feature = "probe-rs")))]
+compile_error!("enable one of `espflash` or `probe-rs`");
+
+use defmt::info;
 use esp_hal::clock::CpuClock;
 use esp_hal::main;
 use esp_hal::time::{Duration, Instant};
-use log::info;
+
+// references the crates so that they are linked by rustc
+#[cfg(feature = "probe-rs")]
+use panic_rtt_target as _;
+#[cfg(feature = "espflash")]
+use {esp_backtrace as _, esp_println as _};
 
 // This creates a default app-descriptor required by the esp-idf bootloader.
 // For more information see: <https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/app_image_format.html#application-description>
@@ -24,9 +34,9 @@ esp_bootloader_esp_idf::esp_app_desc!();
 #[main]
 fn main() -> ! {
     // generator version: 2.0.0
-    // generator parameters: -o esp32c3 -o esp32c3-mini-1 -o esp-backtrace -o log -o agents -o vscode -o neovim-rustaceanvim -o
 
-    esp_println::logger::init_logger_from_env();
+    #[cfg(feature = "probe-rs")]
+    rtt_target::rtt_init_defmt!();
 
     let config = esp_hal::Config::default().with_cpu_clock(CpuClock::max());
     let peripherals = esp_hal::init(config);

@@ -29,9 +29,9 @@
           toolchain
           esp-generate
           espflash # flash + serial monitor
-          probe-rs-tools # optional: debugging over the built-in USB-JTAG
+          probe-rs-tools # debugging through built-in USB-JTAG
           pkg-config
-          # systemd # libudev, needed by espflash/probe-rs if built from source
+          just
         ];
       };
     };

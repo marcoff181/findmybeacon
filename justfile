@@ -1,0 +1,11 @@
+# this file can be used with the just command runner to avoid remembering the exact commands to run/build/debug... 
+# if you do not have just installed you can also use this file as a reference for the available commands
+
+# build, flash and run using espflash
+run:   
+    cargo run --release
+
+# build, flash and run(+debug) using probe-rs
+run-probe:
+    cargo run --release --no-default-features --features probe-rs \
+      --config 'target.riscv32imc-unknown-none-elf.runner = "probe-rs run --chip esp32c3 --preverify --always-print-stacktrace --no-location"'

@@ -10,18 +10,17 @@ path = "./src/bin/main.rs"
 
 [dependencies]
 esp-hal = { version = "~1.2.2", features = ["esp32c3", "log-04"] }
-
-
 esp-bootloader-esp-idf = { version = "0.6.0", features = ["esp32c3", "log-04"] }
-log                    = "0.4.27"
-
+defmt                  = "1.0.1"
 critical-section = "1.2.0"
-esp-backtrace = { version = "0.20.0", features = [
-  "esp32c3",
-  "panic-handler",
-  "println",
-] }
-esp-println = { version = "0.18.0", features = ["esp32c3", "log-04"] }
+
+# espflash
+esp-backtrace = { version = "0.20.0", optional= true,features = [ "esp32c3", "panic-handler", "defmt", ] }
+esp-println = { version = "0.18.0", optional=true, features = ["esp32c3", "defmt-espflash"] }
+
+# probe-rs
+panic-rtt-target = { version = "0.2.0", optional = true, features = ["defmt"] }
+rtt-target       = { version = "0.6.2", optional = true, features = ["defmt"] }
 
 
 # For fine tuning these settings, please refer to https://doc.rust-lang.org/cargo/reference/profiles.html
@@ -35,3 +34,8 @@ codegen-units = 1     # LLVM can perform better optimizations using a single thr
 debug         = 2     # prefer slower builds but better debugging experience
 lto           = 'fat'
 opt-level     = 's'
+
+[features] # allows switching to probe-rs for debugging
+default  = ["espflash"]
+espflash = ["dep:esp-backtrace", "dep:esp-println"]
+probe-rs = ["dep:panic-rtt-target", "dep:rtt-target"]
