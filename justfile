@@ -9,3 +9,7 @@ run:
 run-probe:
     cargo run --release --no-default-features --features probe-rs \
       --config 'target.riscv32imc-unknown-none-elf.runner = "probe-rs run --chip esp32c3 --preverify --always-print-stacktrace --no-location"'
+
+# test pure logic (hbf-core) on the desktop, not on the board
+test:
+    cargo test -p hbf-core --target "$(rustc -vV | sed -n 's/host: //p')"
