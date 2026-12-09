@@ -1,0 +1,10 @@
+[package]
+name         = "hbf-core"
+version      = "0.1.0"
+edition      = "2024"
+rust-version = "1.95"
+description  = "Pure, hardware-independent logic of findmybeacon, testable on the desktop."
+
+# Intentionally no dependencies on esp-hal: this crate must build both for the
+# ESP32-C3 (no_std) and for the host, where `cargo test` runs.
+[dependencies]
