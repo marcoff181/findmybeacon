@@ -1,4 +1,4 @@
-name: findmybeacon CI
+name: CI-fmt,lint,build,test(non-esp)
 
 on:
   push:
