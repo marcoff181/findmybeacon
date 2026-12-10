@@ -32,7 +32,7 @@ just run-probe    # same with probe-rs + debug support
 > - You can check the [Justfile](/justfile) to see the actual commands
 > - Log level is set by DEFMT_LOG in [.cargo/esp-config.toml](.cargo/esp-config.toml).
 
-# CI ![CI-main](https://github.com/marcoff181/findmybeacon/actions/workflows/ci.yml/badge.svg?branch=main) ![CI-dev](https://github.com/marcoff181/findmybeacon/actions/workflows/ci.yml/badge.svg?branch=dev)
+# CI ![CI-dev](https://github.com/marcoff181/findmybeacon/actions/workflows/ci.yml/badge.svg?branch=dev)
 
 Every push and pull request to `main,dev` runs [this action](.github/workflows/ci.yml).
 
