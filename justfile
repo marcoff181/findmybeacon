@@ -9,3 +9,20 @@ run:
 run-probe:
     cargo run --release --no-default-features --features probe-rs \
       --config 'target.riscv32imc-unknown-none-elf.runner = "probe-rs run --chip esp32c3 --preverify --always-print-stacktrace --no-location"'
+
+# run the same tests as ci.yml
+ci: fmt lint build test
+
+fmt:
+    cargo fmt --check
+
+# uses clippy and fails on any warnings
+lint: 
+    cargo clippy -- -D warnings
+
+build:
+    cargo build --release
+
+test:
+    echo "waiting for issue#2"
+
