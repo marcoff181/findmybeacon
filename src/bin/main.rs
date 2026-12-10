@@ -47,7 +47,7 @@ fn main() -> ! {
     // - GPIO8
     // - GPIO9
     // These GPIO pins are in use by some feature of the module and should not be used.
-    let _gpio11 = peripherals.GPIO11;
+            let _gpio11 = peripherals.GPIO11;
     let _gpio12 = peripherals.GPIO12;
     let _gpio13 = peripherals.GPIO13;
     let _gpio14 = peripherals.GPIO14;
