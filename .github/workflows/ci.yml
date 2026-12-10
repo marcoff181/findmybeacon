@@ -1,0 +1,33 @@
+name: CI-fmt,lint,build,test(non-esp)
+
+on:
+  push:
+    branches: 
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+    - name: Install toolchain and tools
+      run: rustup toolchain install
+    - uses: Swatinem/rust-cache@v2
+    - name: Install just
+      uses: taiki-e/install-action@just
+    - name: Format
+      run: just fmt
+    - name: Lint
+      run: just lint
+    - name: Build
+      run: just build
+    - name: Test (only non-esp crates)
+      run: just test # TODO: this test command will be added by issue #2 , merge when issue is done
