@@ -33,9 +33,9 @@ just run-probe    # same with probe-rs + debug support
 > - Log level is set by DEFMT_LOG in [.cargo/esp-config.toml](.cargo/esp-config.toml).
 
 # Tests
-Pure logic lives in [crates/hbf-core](crates/hbf-core) and is tested on the desktop (not on the board):
+Pure logic lives in [crates/fmb-core](crates/fmb-core) and is tested on the desktop (not on the board):
 ```sh
-just test         # cargo test -p hbf-core, built for the host target
+just test         # cargo test -p fmb-core, built for the host target
 ```
 > The firmware targets `riscv32imc-unknown-none-elf`, so plain `cargo test` does not work on it; `just test` passes the host target explicitly.
 

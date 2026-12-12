@@ -5,7 +5,7 @@ rust-version = "1.95"
 version      = "0.1.0"
 
 [workspace]
-members = ["crates/hbf-core"]
+members = ["crates/fmb-core"]
 
 [[bin]]
 name = "findmybeacon"

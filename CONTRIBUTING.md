@@ -7,6 +7,7 @@ work and of the grade, not an extra.
 ## Workflow
 
 - One issue = one pull request, with one author and one reviewer.
+  Exception: for `docs` issues, all the other team members are reviewers.
 - Create your branch from `dev` and open the PR against `dev`.
 - Fill in the PR template.
 - Delete the branch after the merge.
@@ -24,8 +25,9 @@ Examples: `docs/2-contributing-rules`, `feat/7-lidar-parser`, `fix/12-rssi-overf
 
 ### Commit messages
 
-One line, in English, format `type: short description`
-(e.g. `docs: add pull request template`), using the same types as above.
+One line, in English, format `type: short description #issue-number`
+(e.g. `docs: add pull request template #2`), using the same types as above.
+The message always ends with `#` followed by the number of the issue.
 
 ## Project layout
 
@@ -34,9 +36,9 @@ The firmware builds for `riscv32imc-unknown-none-elf` (see
 directly. The repo is therefore a Cargo workspace:
 
 - `src/`: firmware for the ESP32-C3 (depends on `esp-hal`).
-- `crates/hbf-core`: pure logic, `no_std` on the chip, testable on the desktop.
+- `crates/fmb-core`: pure logic, `no_std` on the chip, testable on the desktop.
 
-If code does not need the hardware, put it in `hbf-core` and unit-test it.
+If code does not need the hardware, put it in `fmb-core` and unit-test it.
 
 ## Documentation rules
 
@@ -66,5 +68,6 @@ If code does not need the hardware, put it in `hbf-core` and unit-test it.
 A PR is merged only if:
 
 - `just test` (`cargo test`), `cargo clippy` and `cargo fmt --check` pass;
-- it has one reviewer who is not the author;
+- it has one reviewer who is not the author (`docs` issues: all the other team
+  members are reviewers);
 - the documentation is updated (see above).

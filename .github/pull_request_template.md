@@ -21,6 +21,11 @@ Closes #
 - [ ] Yes
 - [ ] No (explain why)
 
+## Decisions log (`docs/decisions.md`) updated
+
+- [ ] Yes
+- [ ] No
+
 ## Reviewer
 
 @

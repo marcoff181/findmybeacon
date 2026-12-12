@@ -18,7 +18,7 @@ exam.
 
 ### 2026-12-09 — Pure logic in a separate host-testable crate
 - **Decision:** a Cargo workspace with the firmware in `src/` and the pure
-  logic in `crates/hbf-core` (`no_std` on the chip, `std` under test). Tests
+  logic in `crates/fmb-core` (`no_std` on the chip, `std` under test). Tests
   run with `just test`, which passes the host target explicitly.
 - **Alternatives:** testing everything on the board (e.g. with
   `embedded-test`); keeping pure logic in the firmware crate behind `cfg`s.
