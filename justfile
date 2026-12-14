@@ -23,6 +23,6 @@ lint:
 build:
     cargo build --release
 
+# test pure logic (fmb-core) on the desktop, not on the board
 test:
-    echo "waiting for issue#2"
-
+    cargo test -p fmb-core --target "$(rustc -vV | sed -n 's/host: //p')"
