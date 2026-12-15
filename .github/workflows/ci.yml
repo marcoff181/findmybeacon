@@ -30,4 +30,4 @@ jobs:
     - name: Build
       run: just build
     - name: Test (only non-esp crates)
-      run: just test # TODO: this test command will be added by issue #2 , merge when issue is done
+      run: just test 
