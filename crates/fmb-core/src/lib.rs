@@ -9,6 +9,8 @@
 
 #![cfg_attr(not(test), no_std)]
 
+pub mod parser; // TODO: if parser ends up with many internal functions, maybe expose just needed ones
+
 #[cfg(test)]
 mod tests {
     /// Smoke test: proves the host test setup (`just test`) works.
