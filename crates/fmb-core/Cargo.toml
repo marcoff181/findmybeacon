@@ -8,7 +8,10 @@ description  = "Pure, hardware-independent logic of findmybeacon, testable on th
 # Intentionally no dependencies on esp-hal: this crate must build both for the
 # ESP32-C3 (no_std) and for the host, where `cargo test` runs.
 [dependencies]
+heapless = "0.9.4"
+log = "0.4.35"
 
 # dependencies used only for tests
 [dev-dependencies]
 rand = "0.9"
+env_logger = "0.11"
