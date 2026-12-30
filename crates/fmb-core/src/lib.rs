@@ -8,6 +8,7 @@
 //! Modules are added by the issues that introduce the logic.
 
 #![cfg_attr(not(test), no_std)]
+pub mod beacon;
 
 #[cfg(test)]
 mod tests {
