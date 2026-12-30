@@ -16,6 +16,17 @@ exam.
 
 ---
 
+### 2026-12-30 — Beacon filtered by Manufacturer Data (issue #4)
+- **Decision:** recognise our beacon by the test company ID `0xFFFF` followed by
+  the magic bytes `48 42 46` in the Manufacturer Data, never by MAC address.
+- **Alternatives:** MAC address; device name; service UUID, a valid alternative
+  that we did not use.
+- **Reason:** phones often change their MAC address. The name can end up in the
+  scan response, which a passive scan does not receive. Company ID and magic
+  bytes are in the advertising packet and are enough to tell our beacon apart.
+
+---
+
 ### 2026-12-29 — BLE stack: `esp-radio` + `trouble-host` (issue #4)
 - **Decision:** `esp-radio` drives the BLE controller, `trouble-host` is the
   host stack, `esp-rtos` with the Embassy executor runs them. The scanner lives
