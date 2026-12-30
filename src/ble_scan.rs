@@ -9,7 +9,7 @@
 
 use bt_hci::cmd::le::LeSetScanParams;
 use bt_hci::controller::ControllerCmdSync;
-use defmt::info;
+use defmt::{error, info};
 use embassy_futures::join::join;
 use embassy_time::{Duration, Instant, Timer};
 use trouble_host::prelude::*;
@@ -39,7 +39,14 @@ where
     let handler = Printer;
     let mut scanner = Scanner::new(central);
 
-    let _ = join(runner.run_with_handler(&handler), async {
+    let host = async {
+        // Without the runner no report is delivered: never fail silently.
+        if let Err(e) = runner.run_with_handler(&handler).await {
+            error!("BLE host runner stopped: {}", defmt::Debug2Format(&e));
+        }
+    };
+
+    join(host, async {
         let config = ScanConfig {
             active: false, // passive: no scan requests
             phys: PhySet::M1,
