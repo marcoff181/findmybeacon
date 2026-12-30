@@ -12,10 +12,11 @@ compile_error!("enable only one of `espflash` or `probe-rs`");
 #[cfg(not(any(feature = "espflash", feature = "probe-rs")))]
 compile_error!("enable one of `espflash` or `probe-rs`");
 
-use defmt::info;
+use embassy_executor::Spawner;
 use esp_hal::clock::CpuClock;
-use esp_hal::main;
-use esp_hal::time::{Duration, Instant};
+use esp_hal::timer::timg::TimerGroup;
+use esp_radio::ble::controller::BleConnector;
+use trouble_host::prelude::ExternalController;
 
 // references the crates so that they are linked by rustc
 #[cfg(feature = "probe-rs")]
@@ -29,37 +30,25 @@ esp_bootloader_esp_idf::esp_app_desc!();
 
 #[allow(
     clippy::large_stack_frames,
-    reason = "it's not unusual to allocate larger buffers etc. in main"
+    reason = "the async main holds the BLE controller and stack resources"
 )]
-#[main]
-fn main() -> ! {
-    // generator version: 2.0.0
-
+#[esp_rtos::main]
+async fn main(_spawner: Spawner) {
     #[cfg(feature = "probe-rs")]
     rtt_target::rtt_init_defmt!();
 
     let config = esp_hal::Config::default().with_cpu_clock(CpuClock::max());
     let peripherals = esp_hal::init(config);
 
-    // The following pins are used to bootstrap the chip. They are available
-    // for use, but check the datasheet of the module for more information on them.
-    // - GPIO2
-    // - GPIO8
-    // - GPIO9
-    // These GPIO pins are in use by some feature of the module and should not be used.
-    let _gpio11 = peripherals.GPIO11;
-    let _gpio12 = peripherals.GPIO12;
-    let _gpio13 = peripherals.GPIO13;
-    let _gpio14 = peripherals.GPIO14;
-    let _gpio15 = peripherals.GPIO15;
-    let _gpio16 = peripherals.GPIO16;
-    let _gpio17 = peripherals.GPIO17;
+    // Heap for esp-radio (value from the trouble example; to be minimised later).
+    esp_alloc::heap_allocator!(size: 72 * 1024);
 
-    loop {
-        info!("Hello world!");
-        let delay_start = Instant::now();
-        while delay_start.elapsed() < Duration::from_millis(500) {}
-    }
+    // The scheduler needs a timer and the FROM_CPU0 software interrupt.
+    let timg0 = TimerGroup::new(peripherals.TIMG0);
+    esp_rtos::start(timg0.timer0, peripherals.FROM_CPU_INTR0);
 
-    // for inspiration have a look at the examples at https://github.com/esp-rs/esp-hal/tree/esp-hal-v1.2.2/examples
+    let connector = BleConnector::new(peripherals.BT, Default::default()).unwrap();
+    let controller: ExternalController<_, 20> = ExternalController::new(connector);
+
+    findmybeacon::ble_scan::run(controller).await;
 }
